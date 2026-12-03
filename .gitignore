@@ -1,0 +1,24 @@
+# environments and OS files
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# large or re-downloadable inputs
+# dataset is downloaded automatically by src/data.py
+data/hotpotqa/*.parquet
+# paper PDFs: link to arXiv instead of redistributing them
+papers/*.pdf
+
+# course brief (instructor material, not part of this work)
+ML-RAG-Project-Brief.md
+
+# transfer artifacts and scratch runs
+colab/
+full_s1.tgz
+results/colab_dl/
+results/mac_tiny/
+results/mac_c_check/
+results/*.log
+notebooks/

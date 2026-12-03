@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Three Ways RAG Fails: a replication study on HotpotQA with Qwen2.5-7B">
+  <rect width="1280" height="400" fill="#FBF8EE"/>
+  <rect x="0" y="0" width="1280" height="10" fill="#510D0A"/>
+  <rect x="0" y="390" width="1280" height="10" fill="#BBD8B3"/>
+
+  <!-- left: text -->
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#191102">
+    <text x="72" y="96" font-size="20" font-weight="700" fill="#510D0A" letter-spacing="3">REPLICATION STUDY · ML COURSE PROJECT</text>
+    <text x="72" y="172" font-size="64" font-weight="800">Three Ways RAG Fails</text>
+    <text x="72" y="222" font-size="26" fill="#46391F">Long inputs · look-alike distractors · missing evidence</text>
+    <text x="72" y="300" font-size="20" fill="#46391F">Qwen2.5-7B-Instruct  ·  HotpotQA distractor  ·  200 questions  ·  6,050 answers</text>
+    <text x="72" y="340" font-size="22" font-weight="700" fill="#A29F15" direction="rtl" unicode-bidi="plaintext">سه راهی که RAG شکست می‌خورد</text>
+  </g>
+
+  <!-- right: documents flowing into a model -->
+  <g transform="translate(860,70)">
+    <!-- docs -->
+    <g>
+      <rect x="0" y="10" width="92" height="116" rx="10" fill="#F3B61F"/>
+      <rect x="14" y="34" width="60" height="7" rx="3" fill="#191102" opacity="0.85"/>
+      <rect x="14" y="50" width="48" height="7" rx="3" fill="#191102" opacity="0.85"/>
+      <rect x="14" y="66" width="56" height="7" rx="3" fill="#191102" opacity="0.85"/>
+      <text x="46" y="112" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#191102">gold</text>
+    </g>
+    <g transform="translate(18,150)">
+      <rect x="0" y="0" width="92" height="116" rx="10" fill="#FFFDF7" stroke="#A29F15" stroke-width="3" stroke-dasharray="8 6"/>
+      <text x="46" y="64" font-family="Menlo, monospace" font-size="22" text-anchor="middle" fill="#A29F15">␣ ␣ ␣</text>
+      <text x="46" y="100" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#46391F">filler</text>
+    </g>
+    <g transform="translate(118,96)">
+      <rect x="0" y="0" width="92" height="116" rx="10" fill="#510D0A"/>
+      <rect x="14" y="24" width="60" height="7" rx="3" fill="#FBF8EE" opacity="0.9"/>
+      <rect x="14" y="40" width="44" height="7" rx="3" fill="#FBF8EE" opacity="0.9"/>
+      <rect x="14" y="56" width="54" height="7" rx="3" fill="#FBF8EE" opacity="0.9"/>
+      <text x="46" y="100" font-family="Helvetica, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#FBF8EE">decoy</text>
+    </g>
+    <!-- arrow -->
+    <path d="M226 154 L272 154" stroke="#191102" stroke-width="5" stroke-linecap="round"/>
+    <path d="M266 142 L284 154 L266 166 Z" fill="#191102"/>
+    <!-- model -->
+    <circle cx="344" cy="154" r="58" fill="#BBD8B3" stroke="#191102" stroke-width="4"/>
+    <circle cx="344" cy="154" r="30" fill="#FBF8EE" stroke="#191102" stroke-width="3"/>
+    <circle cx="344" cy="154" r="10" fill="#510D0A"/>
+    <text x="344" y="248" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#191102">LLM</text>
+  </g>
+</svg>

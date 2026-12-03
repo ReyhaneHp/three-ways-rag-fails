@@ -1,0 +1,21 @@
+# One run = one backend + one model. Do not mix backends inside a run (quantization differs).
+backend: vllm                       # vllm (Colab GPU) | mlx (Apple Silicon)
+model:
+  vllm: Qwen/Qwen2.5-7B-Instruct-GPTQ-Int4  # 4-bit GPTQ (AWQ breaks on long whitespace on T4, DESIGN 10.8)
+  mlx: mlx-community/Qwen2.5-7B-Instruct-4bit
+tokenizer: Qwen/Qwen2.5-7B-Instruct # identical tokenizer for both backends; prompts are built as token ids
+max_model_len: 10240                # must exceed the largest C/G length + answer tokens
+
+data_path: data/hotpotqa/hotpot_qa_distractor_validation.parquet
+seed: 42
+n_questions: 200                    # stratified by type (bridge/comparison), from the "clean" pool
+n_trap: 50                          # extra H_trap questions: answer string occurs in a distractor
+
+lengths: [1000, 2000, 4000, 8000]   # total prompt tokens for C and G (Paper 1)
+distractor_counts: [2, 4, 8]        # k extra paragraphs for D/E/F/F_oracle (Paper 2)
+
+max_new_tokens:
+  answer: 32                        # Paper 2 eval setting
+  recite: 512                       # G step 1 (two gold paragraphs ~ 180-500 tokens)
+
+conditions: [A, A_noidk, B, B_idk, C, G_all, D, E, F, F_oracle, H, H_trap]

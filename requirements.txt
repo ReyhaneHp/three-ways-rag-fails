@@ -1,0 +1,9 @@
+mlx-lm
+transformers
+pandas
+pyarrow
+rank-bm25
+matplotlib
+scipy
+pyyaml
+tqdm
