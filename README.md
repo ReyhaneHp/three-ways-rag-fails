@@ -111,15 +111,16 @@ Every pair of conditions differs in **one thing only**. Prompts are built direct
 > `D`, `E`, `F` and `F_oracle` are padded to **exactly the same token length** for each question and k, so any difference between them comes from content, not length. Whitespace filler is token id `220` repeated `n` times, because Qwen's tokenizer merges 1,000 typed spaces into just 9 tokens.
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph C["Condition C · Paper 1"]
       direction LR
-      c1[🟨 gold 1] --> c2[🟨 gold 2] --> c3["␣ ␣ ␣ whitespace up to L ␣ ␣ ␣"] --> c4[❓ question]
+      c1[🟨 gold 1] --> c2[🟨 gold 2] --> c3["␣␣␣ filler to L ␣␣␣"] --> c4[❓ question]
     end
     subgraph G["Condition G_all · the fix"]
       direction LR
       g1[C input] --> g2[📝 'copy the docs'] --> g3[copy] --> g4[copy + ❓] --> g5[💬 answer]
     end
+    C ~~~ G
 ```
 
 ---
