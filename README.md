@@ -114,7 +114,7 @@ Every pair of conditions differs in **one thing only**. Prompts are built direct
 flowchart TB
     subgraph C["Condition C · Paper 1"]
       direction LR
-      c1[🟨 gold 1] --> c2[🟨 gold 2] --> c3["␣␣␣ filler to L ␣␣␣"] --> c4[❓ question]
+      c1[🟨 gold 1] --> c2[🟨 gold 2] --> c3["whitespace filler to L"] --> c4[❓ question]
     end
     subgraph G["Condition G_all · the fix"]
       direction LR
