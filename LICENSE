@@ -1,0 +1,11 @@
+Copyright (c) 2026 Reyhane Hadipour, Erfan Shafiei Moghaddam, Sobhan Asadi
+
+All rights reserved.
+
+This repository is shared for the Machine Learning course project. No permission is granted to use, copy, modify, or distribute the code, results, figures, or slides outside the course without written permission from the authors.
+
+Third-party material:
+- HotpotQA is licensed separately under CC BY-SA 4.0. See `data/hotpotqa/DATASET_CARD.md`.
+- The three papers are cited, not redistributed. See `README.md` for arXiv links.
+
+If the authors want to open-source the code later, replace this file with an OSI-approved license (for example MIT) after agreeing with all authors.

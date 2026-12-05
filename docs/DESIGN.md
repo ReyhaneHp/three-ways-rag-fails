@@ -1,6 +1,6 @@
 # Implementation design (authoritative spec for coders)
 
-Read with: `ML-RAG-Project-Brief.md` (goals), `papers/PAPER_NOTES.md` (paper details), `data/hotpotqa/README.md` (data facts).
+Read with: `../README.md` (goals), `../papers/PAPER_NOTES.md` (paper details), `../data/hotpotqa/README.md` (data facts).
 Already written, do not redesign: `configs/default.yaml`, `src/data.py`.
 
 ## 0. Principles

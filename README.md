@@ -7,7 +7,7 @@
   <img alt="Model" src="https://img.shields.io/badge/model-Qwen2.5--7B--Instruct-510D0A?style=flat-square">
   <img alt="Data" src="https://img.shields.io/badge/data-HotpotQA%20distractor-A29F15?style=flat-square">
   <img alt="Backends" src="https://img.shields.io/badge/backends-vLLM%20%C2%B7%20MLX-F3B61F?style=flat-square&labelColor=191102">
-  <img alt="Answers" src="https://img.shields.io/badge/answers%20scored-6%2C050-BBD8B3?style=flat-square&labelColor=191102">
+  <img alt="Model generations" src="https://img.shields.io/badge/model%20generations-6%2C050-BBD8B3?style=flat-square&labelColor=191102">
   <img alt="Status" src="https://img.shields.io/badge/status-complete-A29F15?style=flat-square">
 </p>
 
@@ -39,6 +39,8 @@
 | 🕳️ | **Joren et al. 2025**<br><sub>Sufficient Context</sub> | Insufficient context makes the model abstain *less* and hallucinate more | Abstention went **up**: 0.64 → 0.91 (59 vs 6, p < 0.0001) | 🔄 **Reversed** |
 | 🌀 | | Small models hallucinate even with sufficient context | 27% hallucinations with both gold documents present | ✅ **Confirmed** |
 
+> **Count:** 6,050 model generations = 5,250 final answers + 800 recitation steps (Paper 1's two-step fix).
+
 <details dir="rtl">
 <summary><b>خلاصه به فارسی</b></summary>
 
@@ -50,7 +52,7 @@
 - **مقاله‌ی ۲:** سندهای شبیه ولی بی‌جواب مضرترند. **تأیید شد** (حدود ۶ امتیاز F1)، ولی مرتب‌سازی اسناد اثری نداشت.
 - **مقاله‌ی ۳:** با زمینه‌ی ناکافی مدل کمتر «نمی‌دانم» می‌گوید. **برعکس شد:** امتناع از ۰.۶۴ به ۰.۹۱ رسید.
 
-برای توضیح کامل و ساده از صفر تا صد، فایل [RAG_Project_Guide_FA.docx](RAG_Project_Guide_FA.docx) را ببینید. حکم‌ها با همه‌ی عددها در [results/VERDICTS.md](results/VERDICTS.md) هستند و اسلایدهای ارائه در پوشه‌ی [slides](slides/) است.
+برای توضیح کامل و ساده از صفر تا صد، فایل [RAG_Project_Guide_FA.docx](docs/explainer/RAG_Project_Guide_FA.docx) را ببینید. حکم‌ها با همه‌ی عددها در [results/VERDICTS.md](results/VERDICTS.md) هستند و اسلایدهای ارائه در پوشه‌ی [slides](slides/) است.
 
 </details>
 
@@ -253,6 +255,8 @@ bash scripts/colab_run.sh full           # results tarball: /content/full.tgz
 
 ## 🗂️ Repository map
 
+**Docs index:** [`docs/README.md`](docs/README.md) — README, DESIGN, paper notes, verdicts, guide, slides.
+
 ```
 ├── src/                 experiment code
 │   ├── data.py          HotpotQA loading, sampling, normalization (auto-download)
@@ -263,17 +267,24 @@ bash scripts/colab_run.sh full           # results tarball: /content/full.tgz
 │   └── analyze.py       tables, McNemar, paired bootstrap, figures
 ├── configs/default.yaml model ids, sample sizes, lengths, k values
 ├── scripts/             Colab and Mac runners, AWQ diagnostic, progress bar, README figures
-├── docs/DESIGN.md       full implementation spec and decision log
+├── docs/                DESIGN.md · README index
+│   └── explainer/       RAG_Project_Guide_FA.docx (39-page Persian guide)
 ├── papers/PAPER_NOTES.md  what each paper actually does, and how we matched it
 ├── data/hotpotqa/       dataset card, facts we checked, official evaluator
 ├── results/
 │   ├── VERDICTS.md      per-paper verdicts with all numbers (Persian)
 │   ├── full/            Papers 2 + 3 · vLLM GPTQ · responses, scores, tables, tests
 │   └── mac_p1/          Paper 1 · MLX · responses, scores, tables, tests
-├── slides/              presentation deck (Persian)
+├── slides/              pptx + PDF backup + slide README (Persian)
 ├── assets/              README banner and figures
-└── RAG_Project_Guide_FA.docx   plain-language guide from zero to results (Persian)
+└── LICENSE              all rights reserved; HotpotQA has its own CC BY-SA 4.0 license
 ```
+
+---
+
+## 📄 License
+
+**All rights reserved.** See [`LICENSE`](LICENSE). The HotpotQA dataset is licensed separately under **CC BY-SA 4.0**; see [`data/hotpotqa/DATASET_CARD.md`](data/hotpotqa/DATASET_CARD.md). The three papers are cited, not redistributed.
 
 ---
 
