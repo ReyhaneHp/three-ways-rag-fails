@@ -178,13 +178,15 @@ def main():
     bl = [r["n_prompt_tokens"] for r in ans if r["condition"] == "B"]
     bx = float(np.mean(bl)) if bl else 0
     lengths = levels("C")
-    plot_lines("fig1_length.png", "Effect of context length (whitespace filler)", "Total prompt tokens",
-               {"C: gold + filler": [(bx, series("B", 0))] + [(L, series("C", L)) for L in lengths],
-                "G: recite then answer": [(L, series("G", L)) for L in levels("G")],
-                "G_all: recite all docs": [(L, series("G_all", L)) for L in levels("G_all")]})
+    if lengths:
+        plot_lines("fig1_length.png", "Effect of context length (whitespace filler)", "Total prompt tokens",
+                   {"C: gold + filler": [(bx, series("B", 0))] + [(L, series("C", L)) for L in lengths],
+                    "G: recite then answer": [(L, series("G", L)) for L in levels("G")],
+                    "G_all: recite all docs": [(L, series("G_all", L)) for L in levels("G_all")]})
     ks = levels("D")
-    plot_lines("fig2_distractors.png", "Effect of extra paragraphs", "Number of extra paragraphs k (0 = gold only)",
-               {c: [(0, series("B", 0))] + [(k, series(c, k)) for k in ks] for c in ("D", "E", "F", "F_oracle")})
+    if ks:
+        plot_lines("fig2_distractors.png", "Effect of extra paragraphs", "Number of extra paragraphs k (0 = gold only)",
+                   {c: [(0, series("B", 0))] + [(k, series(c, k)) for k in ks] for c in ("D", "E", "F", "F_oracle")})
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
     labels = {"A": "A: closed book (IDK)", "A_noidk": "A_noidk: closed book", "B_idk": "B_idk: sufficient", "H": "H: insufficient", "H_trap": "H_trap: trap"}
